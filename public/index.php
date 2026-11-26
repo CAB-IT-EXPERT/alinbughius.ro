@@ -20,6 +20,8 @@ function icon(string $name, string $class = ''): string {
         'chat' => '<path d="M21 11.5a9 9 0 0 1-13 8L3 21l1.5-5A9 9 0 1 1 21 11.5Z"/><path d="M8 8c1 4 3 6 7 7l1-2-2-1-1 1-2-2 1-1-1-2Z"/>',
         'review' => '<path d="M21 11a9 9 0 0 1-13 8L3 21l1.5-5A9 9 0 1 1 21 11Z"/><path d="m12 6 1.5 3 3.3.5-2.4 2.3.6 3.2-3-1.5L9 15l.6-3.2L7.2 9.5l3.3-.5Z" fill="currentColor" stroke="none"/>',
         'calendar' => '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18m-13 5h2m4 0h2"/>',
+        'calendar-check' => '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18m-12 5 2 2 4-4"/>',
+        'home-heart' => '<path d="m3 10 9-7 9 7M5 9v12h14V9"/><path d="M16 12c-1-1-3-.5-4 1-1-1.5-3-2-4-1s0 3 4 6c4-3 5-5 4-6Z" fill="currentColor" stroke="none"/>',
         'chevron' => '<path d="m9 5 7 7-7 7"/>',
         'home' => '<path d="m3 10 9-7 9 7M5 9v12h14V9m-10 12v-8h6v8"/>',
         'award' => '<circle cx="12" cy="8" r="5"/><path d="m8 12-2 9 6-3 6 3-2-9"/>',
@@ -56,7 +58,7 @@ function icon(string $name, string $class = ''): string {
   <link rel="stylesheet" href="/assets/hero-botanical.css?v=6">
   <link rel="stylesheet" href="/assets/botanical-palette.css?v=6">
   <link rel="stylesheet" href="/assets/hero-cream.css?v=4">
-  <link rel="stylesheet" href="/assets/hero-spa-update.css?v=4">
+  <link rel="stylesheet" href="/assets/hero-spa-update.css?v=5">
   <script src="/assets/site.js?v=7" defer></script>
   <script src="/assets/video.js?v=1" defer></script>
   <script src="/assets/carousel.js?v=3" defer></script>
@@ -83,33 +85,19 @@ function icon(string $name, string $class = ''): string {
       <div class="hero-copy">
         <p class="hero-mobile-eyebrow">RELAXARE <i>•</i> ECHILIBRU <i>•</i> SĂNĂTATE</p>
         <h1 class="hero-title"><span>Masaj terapeutic</span> <span class="hero-title-accent">și de relaxare</span> <span>la domiciliu</span></h1>
-        <p class="hero-service-intro"><span>Alege tipul de masaj potrivit</span> <span>nevoilor tale și bucură-te</span> <span>de o <em>stare reală de bine.</em></span></p>
+        <p class="hero-service-intro"><span>Alege un masaj profesional, adaptat nevoilor tale,</span> <span>și bucură-te de o stare reală de bine,</span> <span>la tine acasă, în <em>București și Ilfov.</em></span></p>
         <ul class="hero-mobile-benefits" aria-label="Beneficiile masajului">
           <li><span><?= icon('lotus') ?></span><strong>Reduci<br>stresul</strong></li>
           <li><span><?= icon('stones') ?></span><strong>Ameliorezi<br>tensiunile</strong></li>
           <li><span><?= icon('leaf-outline') ?></span><strong>Îți recapeți<br>energia</strong></li>
           <li><span><?= icon('heart') ?></span><strong>Te simți<br>ca nou(ă)</strong></li>
         </ul>
-        <ul class="hero-service-list hero-service-list--desktop" aria-label="Servicii de masaj disponibile">
-          <li><?= icon('leaf', 'hero-service-leaf') ?>Masaj terapeutic + reflexoterapie</li>
-          <li><?= icon('leaf', 'hero-service-leaf') ?>Deep tissue + mobilizări</li>
-          <li><?= icon('leaf', 'hero-service-leaf') ?>Drenaj limfatic + anticelulitic</li>
-          <li><?= icon('leaf', 'hero-service-leaf') ?>Masaj Lomi Lomi + relaxare</li>
-        </ul>
-        <ul class="hero-service-list hero-service-list--mobile" aria-label="Servicii de masaj disponibile">
-          <li><?= icon('leaf', 'hero-service-leaf') ?>Masaj terapeutic</li>
-          <li><?= icon('leaf', 'hero-service-leaf') ?>Reflexoterapie</li>
-          <li><?= icon('leaf', 'hero-service-leaf') ?>Deep tissue</li>
-          <li><?= icon('leaf', 'hero-service-leaf') ?>Drenaj limfatic</li>
-          <li><?= icon('leaf', 'hero-service-leaf') ?>Masaj anticelulitic</li>
-          <li><?= icon('leaf', 'hero-service-leaf') ?>Masaj Lomi Lomi</li>
-        </ul>
-        <p class="hero-choice">E simplu, <em>tu alegi<svg class="hero-choice-underline" viewBox="0 0 100 12" aria-hidden="true"><path d="M2 10Q51-2 98 5"/></svg></em></p>
+        <div class="hero-wellbeing"><span class="hero-wellbeing-leaf" aria-hidden="true"><?= icon('leaf-outline') ?></span><h2>Redu tensiunile, elimină stresul și redescoperă starea de bine</h2><p>prin masaj profesional, la tine acasă.</p><span class="hero-wellbeing-flourish" aria-hidden="true"></span></div>
       </div>
       <div class="hero-details" aria-label="Preț, durată și beneficii">
         <div class="hero-facts">
           <div class="hero-fact hero-fact-location"><?= icon('pin-solid') ?><span>București<br>și Ilfov</span></div>
-          <div class="hero-fact hero-fact-price"><strong>200 lei</strong><span>masaj terapeutic</span></div>
+          <div class="hero-fact hero-fact-price"><strong>200 lei</strong><span>de la</span></div>
           <div class="hero-fact hero-fact-duration"><?= icon('clock') ?><strong>60 de minute</strong></div>
         </div>
         <ul class="hero-benefits">
@@ -155,15 +143,15 @@ function icon(string $name, string $class = ''): string {
     </div>
   </section>
   <section class="trust-strip" aria-label="Grijă pentru tine, la fiecare ședință"><div class="container">
-    <div class="trust-item"><span class="trust-icon"><?= icon('award') ?></span><div><h3>Terapeut certificat</h3><p>Pregătire de specialitate</p></div></div>
-    <div class="trust-item"><span class="trust-icon"><?= icon('home') ?></span><div><h3>Echipament inclus</h3><p>Vin cu tot ce este necesar</p></div></div>
-    <div class="trust-item"><span class="trust-icon"><?= icon('heart') ?></span><div><h3>În ritmul tău</h3><p>Atenție la nevoile tale</p></div></div>
-    <div class="trust-item"><span class="trust-icon"><?= icon('pin') ?></span><div><h3>București & Ilfov</h3><p>Starea de bine vine acasă</p></div></div>
-  </div></section>
+    <div class="trust-item"><span class="trust-icon"><?= icon('award') ?></span><div><h3>Masaj profesional</h3><p>Pregătire de specialitate și practică profesională.</p></div></div>
+    <div class="trust-item"><span class="trust-icon"><?= icon('home-heart') ?></span><div><h3>Echipament inclus</h3><p>Vin cu masa profesională, uleiuri și tot ce este necesar.</p></div></div>
+    <div class="trust-item"><span class="trust-icon"><?= icon('calendar-check') ?></span><div><h3>Peste 8 ani de experiență</h3><p>Zeci de clienți care au ales să revină.</p></div></div>
+    <div class="trust-item"><span class="trust-icon"><?= icon('pin') ?></span><div><h3>În București și Ilfov</h3><p>Servicii de masaj la domiciliu, rapid și în siguranță.</p></div></div>
+  </div><div class="container experience-intro"><h2>Experiență și <em>Profesionalism</em></h2><p>Masajul terapeutic și de relaxare este o experiență personalizată, în care combin tehnici profesionale pentru reducerea tensiunilor musculare, relaxare și recăpătarea stării de bine.</p><p>Cu <strong>peste 8 ani de experiență</strong>, ofer fiecărei persoane atenție, profesionalism și o abordare adaptată nevoilor sale, direct în confortul casei.</p></div></section>
 
   <section class="reviews-section section" id="recenzii">
     <div class="container">
-      <div class="section-heading compact"><div><p class="eyebrow">OAMENI REALI. EXPERIENȚE REALE.</p><h2>Ei au simțit <em>diferența.</em></h2></div><a class="google-review-link" href="<?= e($reviewsUrl) ?>" target="_blank" rel="noopener noreferrer"><img src="/assets/google-g.png" alt="Google" width="23" height="23"><span>Citește recenziile</span><?= icon('diagonal') ?></a></div>
+      <div class="section-heading compact"><div><p class="eyebrow">RECENZII DE LA CLIENȚII MEI</p><h2>Descoperă experiențele<br><em>clienților mei.</em></h2><p>Află direct de la clienții mei cum i-a ajutat masajul terapeutic și de relaxare, la domiciliu.</p></div><a class="google-review-link" href="<?= e($reviewsUrl) ?>" target="_blank" rel="noopener noreferrer"><img src="/assets/google-g.png" alt="Google" width="23" height="23"><span>Citește recenziile Google</span><?= icon('diagonal') ?></a></div>
       <div class="reviews-carousel" role="region" aria-roledescription="carusel" aria-label="Părerile clienților">
       <div class="reviews-grid" id="reviews-track" tabindex="0" aria-label="Recenzii Google. Glisează sau folosește săgețile pentru a le explora.">
         <?php foreach ([
@@ -204,9 +192,9 @@ function icon(string $name, string $class = ''): string {
 
   <?php require APP_ROOT . '/app/sections/home-experience.php'; ?>
 
-  <section class="about-section section" id="despre"><div class="container about-grid">
+  <section class="about-section section" id="despre" aria-label="Despre Alin Bughiuș"><div class="container about-grid">
     <div class="about-photo"><img src="/assets/images/alin.jpg" alt="Alin Bughiuș, terapeut maseur, în spațiul de lucru" width="1086" height="1448" loading="lazy"><div class="experience-badge"><span>Din 2018</span><small>cu grijă pentru oameni</small></div></div>
-    <div class="about-copy"><p class="eyebrow">UN OM, ÎNAINTE DE TOATE</p><h2>Salut, sunt Alin.<br><em>Mă bucur să te cunosc.</em></h2><p>Născut pe 7 septembrie 1989 în județul Vaslui, am început călătoria mea profesională în masaj în 2018, după o perioadă de explorare și dezvoltare personală. Am absolvit Școala de Masaj Cristiana, iar de atunci fiecare sesiune de masaj mi-a întărit convingerea că aceasta este calea mea.</p><p>Consider că meseria de maseur este un dar primit de la Dumnezeu, iar prin munca mea mă conectez profund cu energia celor din jur. Îmi place să creez un spațiu de armonie și relaxare, iar fiecare sesiune este un proces unic în care mă las ghidat de flow-ul momentului.</p><div class="signature">Alin Bughiuș</div><div class="diplomas"><p><?= icon('award') ?> Pregătire pe care poți conta</p><div><?php foreach (['terapeutic' => 'Masaj terapeutic', 'deep-tissue' => 'Deep Tissue', 'lomi-lomi' => 'Lomi-Lomi'] as $slug => $label): ?><a href="/assets/images/diploma-<?= e($slug) ?>.jpg" class="diploma-link" data-lightbox data-caption="<?= e($label) ?>" target="_blank" rel="noopener"><img src="/assets/images/diploma-<?= e($slug) ?>.jpg" alt="Diplomă <?= e($label) ?>" width="180" height="120" loading="lazy"><span><?= e($label) ?> <?= icon('diagonal') ?></span></a><?php endforeach; ?></div></div></div>
+    <div class="about-copy"><p class="eyebrow">UN OM, ÎNAINTE DE TOATE</p><p>Sunt născut pe 7 septembrie 1989 în județul Vaslui. Am început călătoria mea profesională în masaj în 2018, după o perioadă de explorare și dezvoltare personală. Am absolvit Școala de Masaj Cristiana, iar de atunci fiecare sesiune de masaj mi-a întărit convingerea că aceasta este calea mea.</p><p>Consider că meseria de maseur este un dar primit de la Dumnezeu, iar prin munca mea mă conectez profund cu energia celor din jur. Îmi place să creez un spațiu de armonie și relaxare, iar fiecare sesiune este un proces unic în care mă las ghidat de flow-ul momentului.</p><div class="signature">Alin Bughiuș</div><div class="diplomas"><p><?= icon('award') ?> Pregătire pe care poți conta</p><div><?php foreach (['terapeutic' => 'Masaj terapeutic', 'deep-tissue' => 'Deep Tissue', 'lomi-lomi' => 'Lomi-Lomi'] as $slug => $label): ?><a href="/assets/images/diploma-<?= e($slug) ?>.jpg" class="diploma-link" data-lightbox data-caption="<?= e($label) ?>" target="_blank" rel="noopener"><img src="/assets/images/diploma-<?= e($slug) ?>.jpg" alt="Diplomă <?= e($label) ?>" width="180" height="120" loading="lazy"><span><?= e($label) ?> <?= icon('diagonal') ?></span></a><?php endforeach; ?></div></div></div>
   </div></section>
 
   <section class="how-section section"><div class="container"><div class="section-heading centered"><p class="eyebrow">SIMPLU, DE LA PRIMUL PAS</p><h2>Tu alegi momentul.<br><em>Eu vin la tine.</em></h2></div><div class="steps"><div><span class="step-number">01</span><?= icon('calendar') ?><h3>Alegi un interval liber</h3><p>Selectezi masajul, una sau mai multe sesiuni consecutive, apoi o zi și o oră disponibile în timp real.</p></div><div><span class="step-number">02</span><?= icon('chat') ?><h3>Primești confirmarea</h3><p>Intervalul este reținut imediat. Primești cererea pe e-mail, apoi confirmarea finală de la Alin.</p></div><div><span class="step-number">03</span><?= icon('home') ?><h3>Te bucuri de pauza ta</h3><p>Vin cu masa de masaj și materialele necesare. Tu pregătești un spațiu liniștit, în care te simți bine.</p></div></div></div></section>

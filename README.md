@@ -66,7 +66,7 @@ Animațiile respectă `prefers-reduced-motion`. Videoclipurile pornesc fără su
 
 Surse autorizate: arhiva veche furnizată de client și profilul `@terapeut.alinbughius`. Cele trei clipuri sunt convertite în MP4/H.264 fără pistă audio; fiecare are link la Reel-ul original. Muzica de pe Instagram nu este redistribuită.
 
-- `https://www.instagram.com/terapeut.alinbughius/reel/DaJMW6MI0XG/`
+- `https://www.instagram.com/terapeut.alinbughius/reel/DfsdUrGoYck/` — primul clip, înlocuit la cerere pe 26 noiembrie 2026.
 - `https://www.instagram.com/terapeut.alinbughius/reel/DbKlX-MIN6v/`
 - `https://www.instagram.com/terapeut.alinbughius/reel/DaiuYXLq-uV/`
 
