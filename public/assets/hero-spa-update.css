@@ -44,23 +44,23 @@
   .hero--spa .hero-contact-actions{display:none}
   .hero--spa .hero-social-proof{min-height:8.5cqw}
 
-  /* Permanent controls share one compact row above the phone's safe area. */
-  .home-page.has-reference-hero>.mobile-actions,.home-page.has-reference-hero:not(.hero-passed)>.mobile-actions{display:flex;align-items:center;gap:7px;visibility:visible;pointer-events:none;position:fixed;z-index:22;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:0;border:0;background:none;box-shadow:none;transform:none}
-  .home-page.has-reference-hero>.mobile-actions>a,.home-page.has-reference-hero>.mobile-actions>button{position:static;pointer-events:auto;box-shadow:0 5px 16px #0b30252b}
-  .home-page.has-reference-hero>.mobile-actions>a{display:grid;place-items:center;flex:0 0 48px;width:48px;min-width:48px;height:48px;border:2px solid #fff;border-radius:50%;font-size:0}
+  /* Compact permanent controls sit together on a floating white surface. */
+  .home-page.has-reference-hero>.mobile-actions,.home-page.has-reference-hero:not(.hero-passed)>.mobile-actions{display:flex;align-items:center;gap:8px;visibility:visible;pointer-events:auto;position:fixed;z-index:22;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));padding:8px;border:1px solid #fff;border-radius:19px;background:rgba(255,255,255,.97);box-shadow:0 8px 28px #133a2929,0 1px 5px #133a2910;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transform:none}
+  .home-page.has-reference-hero>.mobile-actions>a,.home-page.has-reference-hero>.mobile-actions>button{position:static;pointer-events:auto;box-shadow:0 3px 9px #15392c21}
+  .home-page.has-reference-hero>.mobile-actions>a{display:grid;place-items:center;flex:0 0 46px;width:46px;min-width:46px;height:46px;border:1px solid #ffffff9c;border-radius:50%;font-size:0}
   .home-page.has-reference-hero>.mobile-actions>a>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .home-page.has-reference-hero>.mobile-actions .mobile-call{background:#1976cf;color:#fff}
+  .home-page.has-reference-hero>.mobile-actions .mobile-call{background:linear-gradient(145deg,#315c86,#1e4068);color:#fff}
   .home-page.has-reference-hero>.mobile-actions .mobile-call .icon{width:27px;height:27px;padding:0;background:none;box-shadow:none}
-  .home-page.has-reference-hero>.mobile-actions .mobile-whatsapp{background:#25d366}
+  .home-page.has-reference-hero>.mobile-actions .mobile-whatsapp{background:linear-gradient(145deg,#35d879,#20be63)}
   .home-page.has-reference-hero>.mobile-actions .mobile-whatsapp img{width:33px;height:33px;filter:brightness(0) invert(1)}
-  .home-page.has-reference-hero>.mobile-actions .button{flex:1;min-width:0;width:auto;min-height:50px;padding:10px 12px;border:2px solid #fff;border-radius:11px;background:linear-gradient(100deg,#8bdc57,#a9ec72);color:#143b2e;font-size:15px;font-weight:700;gap:10px;white-space:nowrap}
+  .home-page.has-reference-hero>.mobile-actions .button{flex:1;min-width:0;width:auto;min-height:46px;padding:10px 12px;border:1px solid #2cc86f;border-radius:10px;background:linear-gradient(110deg,#2bc769,#12b858);color:#fff;font-size:15px;font-weight:700;gap:10px;white-space:nowrap}
   .home-page.has-reference-hero>.mobile-actions .button .icon{width:22px;height:22px}
   body.home-page.has-reference-hero.menu-open>.mobile-actions{visibility:hidden;pointer-events:none}
 }
 
 @media(max-width:360px){
   .hero--spa .hero-mobile-benefits strong{font-size:2.85cqw}
-  .home-page.has-reference-hero>.mobile-actions{left:8px;right:8px;gap:6px}
+  .home-page.has-reference-hero>.mobile-actions,.home-page.has-reference-hero:not(.hero-passed)>.mobile-actions{left:8px;right:8px;gap:6px;padding:7px;border-radius:17px}
   .home-page.has-reference-hero>.mobile-actions>a{flex-basis:44px;width:44px;min-width:44px;height:44px}
   .home-page.has-reference-hero>.mobile-actions .button{min-height:46px;padding-inline:8px;font-size:14px;gap:7px}
 }
