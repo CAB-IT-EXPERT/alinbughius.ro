@@ -30,6 +30,12 @@ function icon(string $name, string $class = ''): string {
         'lotus' => '<path d="M12 20c-5-1-8-4-8-8 4 0 6 2 8 5 2-3 4-5 8-5 0 4-3 7-8 8Z"/><path d="M12 17c-3-3-4-7 0-12 4 5 3 9 0 12Z"/><path d="M8 16C5 14 3 11 4 7c4 1 6 4 6 8m6 1c3-2 5-5 4-9-4 1-6 4-6 8"/>',
         'stones' => '<ellipse cx="12" cy="18" rx="7" ry="3"/><ellipse cx="12" cy="12" rx="5" ry="3"/><ellipse cx="12" cy="7" rx="3" ry="2"/>',
         'leaf-outline' => '<path d="M20 4C11 4 5 8 5 15c0 3 2 5 5 5 7 0 10-7 10-16Z"/><path d="M4 21c3-6 7-9 12-12"/>',
+        'spine' => '<path d="M10 2.2c1.8.8 3.2.9 5 .2l.6 2.3-.9.4.4 1.8-1 .4.2 1.8-1 .4v1.8l-1 .3-.3 1.8-.9.2-.5 1.7-.9.1-.6 1.6-.8.1-.4 1.7.7.5-.3 2c-1.6-.8-3.3-1-5-.6l.3-2 .8-.1.4-1.8-.6-.5.7-1.8.8.1.6-1.7-.5-.6.7-1.7.8.1.5-1.8-.7-.5.4-1.8.9-.1V5l-.7-.4.3-2.4Z"/><path d="m12.4 4.7 2.5.1m-2.7 2.4 2.5.1m-3 2.3 2.3.3m-2.8 2 2.1.5m-2.8 1.9 2 .6m-2.8 1.7 1.9.6m-2.5 1.9 1.7.4"/>',
+        'massage-lotus' => '<path d="M12 21C6.5 20.8 3 17.4 2 12.5c4.5-.4 8.3 2.1 10 5.2 1.7-3.1 5.5-5.6 10-5.2-1 4.9-4.5 8.3-10 8.5Z"/><path d="M12 17.7C6.6 12.7 7.8 6.6 12 2c4.2 4.6 5.4 10.7 0 15.7Z"/><path d="M8.2 14.6C5.4 13 3.8 10.1 4 6.1c2.4.3 4.3 1.4 5.3 3m6.5 5.5c2.8-1.6 4.4-4.5 4.2-8.5-2.4.3-4.3 1.4-5.3 3"/>',
+        'massage-stones' => '<ellipse cx="12" cy="4.2" rx="3.5" ry="2.3"/><ellipse cx="12" cy="11" rx="5.5" ry="3.2"/><ellipse cx="12" cy="19" rx="8.5" ry="3.4"/>',
+        'droplet' => '<path d="M12 2C10 5.4 4.4 10.5 4.4 15.3a7.6 7.6 0 0 0 15.2 0C19.6 10.5 14 5.4 12 2Z"/><path d="M16.5 15.5a4.5 4.5 0 0 1-3.2 4.1"/>',
+        'body-outline' => '<path d="M10.5 2c0 1.5-1.5 1.9-3.8 2.5C4.8 5 5.3 9 4.7 11.6L3.5 16m10-14c0 1.5 1.5 1.9 3.8 2.5 1.9.5 1.4 4.5 2 7.1l1.2 4.4M8 7.3c.2 3.1.8 4.5.2 7.1-.6 2.2-2 4.1-1.8 7.6M16 7.3c-.2 3.1-.8 4.5-.2 7.1.6 2.2 2 4.1 1.8 7.6M9.6 19c.8.4 1.5 1.3 2.4 1.3s1.6-.9 2.4-1.3M12 20.3V23"/>',
+        'footprints' => '<path d="M7 8c-2-.5-3.8.7-4.1 3-.4 3.1 2.2 5 2.6 7.9.3 2.5 1.2 3.7 2.8 3.1 2.3-.8 1.3-3.8 1.5-6 .1-1.7 2-3.2 1.3-5.2C10.7 9.5 9.6 8.6 7 8Zm10 0c2-.5 3.8.7 4.1 3 .4 3.1-2.2 5-2.6 7.9-.3 2.5-1.2 3.7-2.8 3.1-2.3-.8-1.3-3.8-1.5-6-.1-1.7-2-3.2-1.3-5.2.4-1.3 1.5-2.2 4.1-2.8Z"/><ellipse cx="9" cy="4.4" rx="1.7" ry="2.1"/><ellipse cx="5.4" cy="4.4" rx="1" ry="1.4"/><ellipse cx="2.9" cy="5.6" rx=".8" ry="1.1"/><ellipse cx="1.3" cy="7.6" rx=".6" ry=".8"/><ellipse cx="1.1" cy="10" rx=".5" ry=".7"/><ellipse cx="15" cy="4.4" rx="1.7" ry="2.1"/><ellipse cx="18.6" cy="4.4" rx="1" ry="1.4"/><ellipse cx="21.1" cy="5.6" rx=".8" ry="1.1"/><ellipse cx="22.7" cy="7.6" rx=".6" ry=".8"/><ellipse cx="22.9" cy="10" rx=".5" ry=".7"/>',
         'gift' => '<path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12"/><path d="M12 9S4 9 5 5c1-4 7 0 7 4Zm0 0s8 0 7-4c-1-4-7 0-7 4Z"/>',
     ];
     return '<svg class="icon ' . e($class) . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . ($paths[$name] ?? $paths['arrow']) . '</svg>';
@@ -58,7 +64,7 @@ function icon(string $name, string $class = ''): string {
   <link rel="stylesheet" href="/assets/hero-botanical.css?v=6">
   <link rel="stylesheet" href="/assets/botanical-palette.css?v=6">
   <link rel="stylesheet" href="/assets/hero-cream.css?v=4">
-  <link rel="stylesheet" href="/assets/hero-spa-update.css?v=6">
+  <link rel="stylesheet" href="/assets/hero-spa-update.css?v=7">
   <script src="/assets/site.js?v=7" defer></script>
   <script src="/assets/video.js?v=1" defer></script>
   <script src="/assets/carousel.js?v=3" defer></script>
@@ -90,9 +96,20 @@ function icon(string $name, string $class = ''): string {
           <li><span><?= icon('lotus') ?></span><strong>Reduci<br>stresul</strong></li>
           <li><span><?= icon('stones') ?></span><strong>Ameliorezi<br>tensiunile</strong></li>
           <li><span><?= icon('leaf-outline') ?></span><strong>Îți recapeți<br>energia</strong></li>
-          <li><span><?= icon('heart') ?></span><strong>Te simți<br>ca nou(ă)</strong></li>
         </ul>
-        <div class="hero-wellbeing"><span class="hero-wellbeing-leaf" aria-hidden="true"><?= icon('leaf-outline') ?></span><h2>Redu tensiunile, elimină stresul și redescoperă starea de bine</h2><p>prin masaj profesional, la tine acasă.</p><span class="hero-wellbeing-flourish" aria-hidden="true"></span></div>
+        <div class="hero-wellbeing" role="region" aria-labelledby="hero-services-title">
+          <span class="hero-wellbeing-leaf" aria-hidden="true"><?= icon('leaf-outline') ?></span>
+          <h2 id="hero-services-title">Servicii de masaj</h2>
+          <ul class="hero-service-icons">
+            <li><?= icon('spine') ?><span>Masaj<br>terapeutic</span></li>
+            <li><?= icon('massage-lotus') ?><span>Masaj de<br>relaxare</span></li>
+            <li><?= icon('massage-stones') ?><span>Deep<br>Tissue</span></li>
+            <li><?= icon('droplet') ?><span>Drenaj<br>limfatic</span></li>
+            <li><?= icon('body-outline') ?><span>Anticelulitic</span></li>
+            <li><?= icon('footprints') ?><span>Reflexo-<br>terapie</span></li>
+          </ul>
+          <span class="hero-wellbeing-flourish" aria-hidden="true"></span>
+        </div>
       </div>
       <div class="hero-details" aria-label="Preț, durată și beneficii">
         <div class="hero-facts">
