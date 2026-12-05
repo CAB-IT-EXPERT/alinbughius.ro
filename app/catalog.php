@@ -64,6 +64,9 @@ $catalog = [
     ],
 ];
 
+foreach (require __DIR__ . '/service-copy.php' as $key => $copy) {
+    $catalog[$key] = array_replace($catalog[$key], $copy);
+}
 foreach ($catalog as &$service) {
     $service['package'] = (int) round($service['price'] * $service['sessions'] * 0.9);
 }

@@ -17,7 +17,7 @@ assert.equal(load('alinbughius.ro', '/confirmare.php').scripts.length, 0);
 assert.equal(load('alinbughius.ro', '/confidentialitate.php').scripts.length, 0);
 const state = load();
 assert.equal(state.scripts.length, 1);
-assert.match(state.scripts[0].src, /id=AW-18478963280$/);
+assert.match(state.scripts[0].src, /id=G-E0L7GVF1B2$/);
 assert.equal(state.calls.filter(call => call[0] === 'consent').length, 0, 'No fabricated visitor consent');
 const configs = state.calls.filter(call => call[0] === 'config');
 assert.equal(configs.map(call => call[1]).join(','), 'AW-18478963280,AW-11103141014,G-E0L7GVF1B2');
@@ -36,7 +36,7 @@ for (const [, , options] of campaign.calls.filter(call => call[0] === 'config'))
   assert.equal(options.allow_google_signals, false);
   assert.equal(options.allow_ad_personalization_signals, false);
 }
-const click = (href, trusted = true) => state.events.click({isTrusted:trusted,target:{closest:() => ({href})}});
+const click = (href, trusted = true) => state.events.click({isTrusted:trusted,target:{closest:selector => selector === '[data-book]' ? null : ({href})}});
 click('https://www.instagram.com/terapeut.alinbughius');
 click('tel:+40773919071', false);
 assert.equal(state.calls.filter(call => call[0] === 'event').length, 0);
@@ -65,4 +65,20 @@ for (const channelEvent of channelEvents) {
   assert.equal(channelEvent[2].send_to, 'G-E0L7GVF1B2');
   assert.deepEqual(Object.keys(channelEvent[2]).sort(), ['send_to', 'transport_type']);
 }
-console.log('PASS: active Ads phone conversion plus legacy contact conversion and separate GA4 contact channels share one loader, with production-only guard, sanitized metadata and no fabricated consent. No Google requests sent.');
+state.events.click({isTrusted:false,target:{closest:() => ({})}});
+assert.equal(state.calls.filter(call => call[1] === 'booking_click').length, 0, 'Synthetic clicks are not counted');
+state.events.click({isTrusted:true,target:{closest:selector => selector === '[data-book]' ? {} : null}});
+const bookingEvents = state.calls.filter(call => call[1] === 'booking_click');
+assert.equal(bookingEvents.length, 1);
+assert.equal(bookingEvents[0][2].send_to, 'G-E0L7GVF1B2');
+assert.deepEqual(Object.keys(bookingEvents[0][2]).sort(), ['send_to', 'transport_type']);
+assert.equal(state.calls.filter(call => call[1] === 'conversion').length, 3, 'Opening the form does not create an Ads conversion');
+assert.equal(load('alinbughius.ro', '/servicii/masaj-terapeutic/').scripts.length, 1);
+assert.equal(load('alinbughius.ro', '/servicii/unknown/').scripts.length, 0);
+const debugState = load('alinbughius.ro', '/', '?measurement_debug=1');
+let debugNavigationPrevented = false;
+debugState.events.click({isTrusted:true,preventDefault:() => { debugNavigationPrevented = true; },target:{closest:selector => selector === '[data-book]' ? null : ({href:'tel:+40773919071'})}});
+assert.equal(debugState.calls.filter(call => call[1] === 'conversion').length, 0, 'Debug checks never count as Ads conversions');
+assert.equal(debugState.calls.find(call => call[1] === 'phone_click')[2].debug_mode, true);
+assert.equal(debugNavigationPrevented, true, 'Debug contact checks do not place a call or open WhatsApp');
+console.log('PASS: phone_click, whatsapp_click and booking_click; production/public-page guards, sanitized metadata, no duplicate loader, no Ads booking conversion, and isolated debug checks. No Google requests sent.');

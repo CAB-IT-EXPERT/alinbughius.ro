@@ -1,5 +1,15 @@
+# All search and AI crawlers may read public pages, images and service guides.
+# This wildcard also covers OAI-SearchBot, GPTBot, Claude and Perplexity bots.
 User-agent: *
 Allow: /
+Disallow: /admin/
 Disallow: /api/
 Disallow: /confirmare.php
+Disallow: /_bootstrap.php
+Disallow: /app/
+Disallow: /config/
+Disallow: /storage/
+Disallow: /vendor/
+Disallow: /tools/
+Disallow: /tests/
 Sitemap: https://alinbughius.ro/sitemap.xml

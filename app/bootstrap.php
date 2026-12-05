@@ -69,13 +69,15 @@ function securityHeaders(): void {
     header('Referrer-Policy: strict-origin-when-cross-origin');
     header('X-Frame-Options: SAMEORIGIN');
     header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
-    // Only the public landing page can load the Google Ads and GA4 tags.
+    // Only explicitly public presentation pages can load Ads and GA4 tags.
     // Private booking/confirmation pages never permit third-party scripts.
     $ads = defined('PUBLIC_ADS_MEASUREMENT') && PUBLIC_ADS_MEASUREMENT;
+    if (!$ads) header('X-Robots-Tag: noindex, nofollow, noarchive');
     $googleScripts = $ads ? ' https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com' : '';
     $googleRequests = $ads ? ' https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.google.com https://www.google.ro https://ad.doubleclick.net' : '';
-    // GA4 uses regional collectors; allow its HTTPS domain without weakening scripts.
-    if ($ads) $googleRequests .= ' https://*.google-analytics.com';
+    // GA4 uses both legacy collectors and regional analytics.google.com hosts.
+    // Allow collection only on explicitly public pages, never private/API pages.
+    if ($ads) $googleRequests .= ' https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com';
     $frames = $ads ? 'https://www.googletagmanager.com' : "'none'";
     header("Content-Security-Policy: default-src 'self'; img-src 'self' data:$googleRequests; style-src 'self'; font-src 'self'; script-src 'self'$googleScripts; connect-src 'self'$googleRequests; frame-src $frames; form-action 'self'; base-uri 'self'; frame-ancestors 'self'; object-src 'none'");
 }

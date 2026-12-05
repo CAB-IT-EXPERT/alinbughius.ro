@@ -50,6 +50,10 @@
   };
   $$('[data-pricing]').forEach(button => button.addEventListener('click', () => setPricing(button.dataset.pricing)));
   $('#show-services')?.addEventListener('click', event => { const button = event.currentTarget; const show = button.getAttribute('aria-expanded') !== 'true'; $$('.extra-service').forEach(card => { card.hidden = !show; }); button.setAttribute('aria-expanded', String(show)); button.innerHTML = show ? 'Arată serviciile principale <span>−</span>' : 'Vezi toate cele 8 tipuri de masaj <span>+</span>'; });
+  $$('[data-all-services]').forEach(link => link.addEventListener('click', () => {
+    const show = $('#show-services');
+    if (show?.getAttribute('aria-expanded') === 'false') show.click();
+  }));
   $('[data-show-packages]')?.addEventListener('click', () => { setPricing('package'); if ($('#show-services').getAttribute('aria-expanded') === 'false') $('#show-services').click(); $('#servicii').scrollIntoView({behavior:'smooth'}); });
 
   const dialog = $('#booking-dialog');
