@@ -2,11 +2,11 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const source = readFileSync('public/assets/measurement.js', 'utf8');
-function load(hostname = 'alinbughius.ro', pathname = '/', query = '') {
+function load(hostname = 'alinbughius.ro', pathname = '/', query = '', title = '') {
   const scripts = [], events = {};
   const window = {};
   const context = {window, location:{hostname, pathname, origin:`https://${hostname}`,href:`https://${hostname}${pathname}${query}`}, URL, Date,
-    document:{head:{append:script => scripts.push(script)}, createElement:() => ({}), addEventListener:(name, handler) => events[name] = handler}};
+    document:{title, head:{append:script => scripts.push(script)}, createElement:() => ({}), addEventListener:(name, handler) => events[name] = handler}};
   vm.runInNewContext(source, context);
   return {scripts, events, calls:window.dataLayer || [], window, rerun:() => vm.runInNewContext(source, context)};
 }
@@ -74,6 +74,11 @@ assert.equal(bookingEvents[0][2].send_to, 'G-E0L7GVF1B2');
 assert.deepEqual(Object.keys(bookingEvents[0][2]).sort(), ['send_to', 'transport_type']);
 assert.equal(state.calls.filter(call => call[1] === 'conversion').length, 3, 'Opening the form does not create an Ads conversion');
 assert.equal(load('alinbughius.ro', '/servicii/masaj-terapeutic/').scripts.length, 1);
+const serviceTitle = 'Masaj terapeutic la domiciliu în București și Ilfov | Alin Bughiuș';
+const serviceState = load('alinbughius.ro', '/servicii/masaj-terapeutic/', '?email=private@example.com', serviceTitle);
+const serviceConfig = serviceState.calls.find(call => call[0] === 'config' && call[1] === 'G-E0L7GVF1B2')[2];
+assert.equal(serviceConfig.page_title, serviceTitle, 'Organic landing pages keep their own public title in GA4');
+assert.equal(serviceConfig.page_location, 'https://alinbughius.ro/servicii/masaj-terapeutic/', 'Attribution does not expose arbitrary query fields');
 assert.equal(load('alinbughius.ro', '/servicii/unknown/').scripts.length, 0);
 const debugState = load('alinbughius.ro', '/', '?measurement_debug=1');
 let debugNavigationPrevented = false;

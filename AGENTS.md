@@ -17,6 +17,8 @@
 - Crawl public pages freely, including AI crawlers, while keeping API, admin, storage and confirmation links private. Never expose runtime files, credentials, backups or CRM data.
 - Keep public prices, visible copy, metadata, structured data and discovery files consistent. Do not invent a street address, qualifications, reviews, review totals, therapeutic guarantees or ranking promises. Do not add self-serving review markup.
 - Preserve HTTPS, non-www canonical URLs, real 404 statuses, and one main H1 per page. Service titles use their own canonical pages rather than extra H1s on the homepage.
+- Public styles are generated from the existing ordered CSS sources. After editing any included stylesheet, run `php tools/build-public-css.php` and commit the bundles plus `app/asset-manifest.php`; the content hash invalidates browser caches. Do not edit the bundles directly.
+- Public WOFF2 fonts are encoded from the original licensed TTF files. Regenerate with `python tools/build-fonts.py` when a source font changes; this build step needs `fonttools[woff]`, not a production dependency.
 
 ## Verification
 

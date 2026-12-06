@@ -8,25 +8,27 @@ require_once __DIR__ . '/icons.php';
 require_once __DIR__ . '/seo.php';
 $service = $services[$serviceKey];
 $pagePath = servicePath($service);
+$requestPath = parse_url($_SERVER['REQUEST_URI'] ?? $pagePath, PHP_URL_PATH);
+if (!in_array($requestPath, [$pagePath, $pagePath . 'index.php'], true)) {
+    http_response_code(404);
+    header('X-Robots-Tag: noindex, nofollow');
+    exit('Pagina nu a fost găsită.');
+}
 ?>
 <!doctype html>
 <html lang="ro">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <?php seoHead($service['heading'] . ' | Alin Bughiuș', $service['meta_description'], $pagePath, '/assets/images/' . $service['image']); ?>
+  <?php seoHead($service['heading'] . ' | Alin Bughiuș', $service['meta_description'], $pagePath, '/assets/images/' . $service['image'], 'Ședință de ' . strtolower($service['name'])); ?>
   <meta name="theme-color" content="#164d40">
   <link rel="icon" type="image/svg+xml" href="/assets/logo-mark.svg">
-  <link rel="preload" href="/assets/fonts/dm-sans-400.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="/assets/style.css?v=2">
-  <link rel="stylesheet" href="/assets/refined.css?v=2">
-  <link rel="stylesheet" href="/assets/details.css?v=12">
-  <link rel="stylesheet" href="/assets/botanical-palette.css?v=6">
-  <link rel="stylesheet" href="/assets/hero-cream.css?v=4">
-  <link rel="stylesheet" href="/assets/hero-spa-update.css?v=7">
-  <link rel="stylesheet" href="/assets/seo.css?v=1">
+  <link rel="preload" href="/assets/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/dm-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/images/<?= e($service['image']) ?>" as="image" fetchpriority="high">
+  <?php renderPresentationStyles('service'); ?>
   <script src="/assets/site.js?v=8" defer></script>
-  <script src="/assets/measurement.js?v=7" defer></script>
+  <script src="/assets/measurement.js?v=8" defer></script>
   <?php renderStructuredData($services, $serviceKey); ?>
 </head>
 <body class="home-page cream-home spa-home service-page has-reference-hero">

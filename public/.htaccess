@@ -4,15 +4,23 @@ DirectoryIndex index.php
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteRule ^\.well-known/acme-challenge/[A-Za-z0-9_-]+$ - [L]
+# Reject PHP PATH_INFO variants instead of serving duplicate presentation pages.
+RewriteRule \.php/ - [R=404,L]
+# Resolve explicit index aliases straight to the final HTTPS/non-www URL.
+RewriteCond %{HTTP_HOST} ^(?:www\.)?alinbughius\.ro(?::\d+)?$ [NC]
+RewriteCond %{THE_REQUEST} \s/+[^\s?]*index\.php[?\s] [NC]
+RewriteRule ^(.*)index\.php$ https://alinbughius.ro/$1 [R=301,L,NE]
+RewriteCond %{HTTP_HOST} ^(?:www\.)?alinbughius\.ro(?::\d+)?$ [NC]
+RewriteRule ^index\.html$ https://alinbughius.ro/ [R=301,L]
+# Real service directories also normalize their trailing slash in one hop.
+RewriteCond %{HTTP_HOST} ^(?:www\.)?alinbughius\.ro(?::\d+)?$ [NC]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^(servicii/[a-z-]+)$ https://alinbughius.ro/$1/ [R=301,L,NE]
 # Canonical production URL. Preserve paths and query strings.
 RewriteCond %{HTTP_HOST} ^(?:www\.)?alinbughius\.ro(?::\d+)?$ [NC]
 RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} !^alinbughius\.ro$ [NC]
 RewriteRule ^ https://alinbughius.ro%{REQUEST_URI} [R=301,L,NE]
-RewriteRule ^index\.html$ https://alinbughius.ro/ [R=301,L]
-RewriteCond %{HTTP_HOST} ^(?:www\.)?alinbughius\.ro(?::\d+)?$ [NC]
-RewriteCond %{THE_REQUEST} \s/+[^\s?]*index\.php[?\s] [NC]
-RewriteRule ^(.*)index\.php$ https://alinbughius.ro/$1 [R=301,L,NE]
 RewriteRule ^(?:app|config|storage|vendor|tests|tools)(?:/|$) - [F,L]
 RewriteRule (^|/)\. - [F,L]
 </IfModule>
@@ -23,6 +31,7 @@ Header always set Referrer-Policy "strict-origin-when-cross-origin"
 <IfModule mod_expires.c>
 ExpiresActive On
 ExpiresByType image/jpeg "access plus 1 month"
+ExpiresByType image/webp "access plus 1 month"
 ExpiresByType image/svg+xml "access plus 1 week"
 ExpiresByType font/woff2 "access plus 1 year"
 </IfModule>

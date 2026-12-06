@@ -20,6 +20,18 @@ for (const url of urls) {
   assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1, path + ' has one main heading');
   assert.ok(html.includes('rel="canonical" href="' + url + '"'), path + ' canonical');
   assert.ok(html.includes('property="og:url" content="' + url + '"'), path + ' social URL');
+  assert.ok(html.includes('/assets/fonts/dm-sans-400.woff2'), 'Preload uses the compressed font');
+  assert.ok(html.includes('/assets/fonts/dm-serif.woff2'), 'Heading font is available early');
+  const stylesheets = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)];
+  assert.equal(stylesheets.length, 1, 'One render-blocking CSS request');
+  const stylesheet = await fetch(origin + stylesheets[0][1].replace(/&amp;/g, '&'));
+  assert.equal(stylesheet.status, 200);
+  const pageCss = await stylesheet.text();
+  assert.ok(pageCss.includes('@font-face') && pageCss.includes('.mobile-actions'), 'Shared typography and contact bar are included');
+  const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]));
+  for (const match of html.matchAll(/href="#([^"]+)"/g)) {
+    assert.ok(ids.has(match[1]), path + ' has a target for #' + match[1]);
+  }
   const title = html.match(/<title>(.*?)<\/title>/s)?.[1];
   const description = html.match(/name="description" content="([^"]+)"/)?.[1];
   assert.ok(title && description && !titles.has(title) && !descriptions.has(description), path + ' unique metadata');
@@ -29,6 +41,7 @@ for (const url of urls) {
   assert.ok(graph.some(node => node['@type'] === 'Person'));
   const webPage = graph.find(node => node['@type'] === 'WebPage');
   assert.equal(webPage.url, url);
+  assert.equal(webPage.author['@id'], production + '/#alin-bughius');
   const faq = graph.find(node => node['@type'] === 'FAQPage');
   assert.equal(faq.mainEntity.length, 6);
   for (const question of faq.mainEntity) assert.ok(html.includes(question.name), 'Structured FAQ is visible in the page');
@@ -36,11 +49,15 @@ for (const url of urls) {
   if (path !== '/') {
     const service = graph.find(node => node['@type'] === 'Service');
     assert.equal(service.url, url);
+    assert.equal(service.availableChannel.serviceUrl, url);
     assert.ok(html.includes('<h1>' + service.name + '</h1>'));
     assert.ok(html.includes(service.description));
     assert.ok(html.includes(service.offers.price + ' lei'));
     assert.ok(graph.some(node => node['@type'] === 'BreadcrumbList'));
+    assert.equal(webPage.breadcrumb['@id'], url + '#breadcrumbs');
     assert.ok(/data-book="[a-z-]+"/.test(html));
+    const invalid = await fetch(origin + path + 'index.php/seo-invalid-path');
+    assert.equal(invalid.status, 404, 'PHP PATH_INFO cannot duplicate a service page');
   } else {
     for (const serviceUrl of urls.slice(1)) assert.ok(html.includes('href="' + new URL(serviceUrl).pathname + '"'));
     assert.ok(html.includes('class="hero-services-button" href="#servicii"'));
@@ -53,6 +70,29 @@ assert.match(robots, /Disallow: \/admin\//);
 assert.match(robots, /Disallow: \/api\//);
 assert.match(robots, /Disallow: \/confirmare.php/);
 assert.ok(robots.includes('Sitemap: ' + production + '/sitemap.xml'));
+const css = await (await fetch(origin + '/assets/style.css?v=3')).text();
+assert.ok(!css.includes('.ttf'), 'Presentation CSS loads only WOFF2 fonts');
+for (const name of ['dm-sans-400', 'dm-sans-600', 'dm-serif', 'dm-serif-italic']) {
+  const font = await fetch(origin + '/assets/fonts/' + name + '.woff2');
+  assert.equal(font.status, 200);
+  const bytes = new Uint8Array(await font.arrayBuffer());
+  assert.equal(new TextDecoder().decode(bytes.slice(0, 4)), 'wOF2', 'Valid WOFF2 file signature');
+}
+if (origin === production) {
+  for (const [source, target] of [
+    ['http://www.alinbughius.ro/index.php', production + '/'],
+    [production + '/index.php?source=seo-audit', production + '/?source=seo-audit'],
+    ['https://www.alinbughius.ro/servicii/masaj-terapeutic/index.php', production + '/servicii/masaj-terapeutic/'],
+    ['http://www.alinbughius.ro/servicii/masaj-terapeutic', production + '/servicii/masaj-terapeutic/'],
+  ]) {
+    const redirect = await fetch(source, {redirect: 'manual'});
+    assert.equal(redirect.status, 301, 'Permanent canonical redirect for ' + source);
+    assert.equal(redirect.headers.get('location'), target, 'Canonical redirect has one hop');
+  }
+  for (const path of ['/seo-nonexistent-page', '/servicii/seo-nonexistent-service/']) {
+    assert.equal((await fetch(origin + path)).status, 404, 'Unknown content has a real 404');
+  }
+}
 for (const path of ['/agents.md', '/llms.txt']) {
   const guide = await fetch(origin + path);
   assert.equal(guide.status, 200);

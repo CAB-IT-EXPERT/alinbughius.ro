@@ -7,7 +7,12 @@ function servicePath(array $service): string {
     return '/servicii/' . $service['slug'] . '/';
 }
 
-function seoHead(string $title, string $description, string $path, string $image = '/assets/images/hero-spa-desktop-v2.webp'): void {
+function renderPresentationStyles(string $page): void {
+    $assets = require __DIR__ . '/asset-manifest.php';
+    echo '<link rel="stylesheet" href="' . e($assets[$page]) . '">' . "\n";
+}
+
+function seoHead(string $title, string $description, string $path, string $image = '/assets/images/hero-spa-desktop-v2.webp', string $imageAlt = 'Atmosferă relaxantă cu plante, prosoape, pietre de masaj și lumânare'): void {
     $url = PUBLIC_SITE_URL . $path;
     echo '<title>' . e($title) . '</title>' . "\n";
     foreach ([
@@ -17,10 +22,11 @@ function seoHead(string $title, string $description, string $path, string $image
         ['property', 'og:type', 'website'], ['property', 'og:locale', 'ro_RO'],
         ['property', 'og:site_name', 'Alin Bughiuș — Masaj & stare de bine'],
         ['property', 'og:url', $url], ['property', 'og:image', PUBLIC_SITE_URL . $image],
-        ['property', 'og:image:alt', 'Masaj la domiciliu cu Alin Bughiuș în București și Ilfov'],
+        ['property', 'og:image:alt', $imageAlt],
         ['name', 'twitter:card', 'summary_large_image'],
         ['name', 'twitter:title', $title], ['name', 'twitter:description', $description],
         ['name', 'twitter:image', PUBLIC_SITE_URL . $image],
+        ['name', 'twitter:image:alt', $imageAlt],
     ] as [$attribute, $name, $value]) {
         echo '<meta ' . $attribute . '="' . e($name) . '" content="' . e($value) . '">' . "\n";
     }
@@ -65,7 +71,7 @@ function structuredData(array $catalog, ?string $serviceKey = null): array {
             'description' => $service['description'], 'image' => $base . '/assets/images/' . $service['image'],
             'provider' => ['@id' => $base . '/#organization'], 'areaServed' => $areas,
             'offers' => $offer,
-            'availableChannel' => ['@type' => 'ServiceChannel', 'serviceUrl' => $base . '/#servicii', 'servicePhone' => ['@type' => 'ContactPoint', 'telephone' => '+40773919071', 'availableLanguage' => 'Romanian']],
+            'availableChannel' => ['@type' => 'ServiceChannel', 'serviceUrl' => $url, 'servicePhone' => ['@type' => 'ContactPoint', 'telephone' => '+40773919071', 'availableLanguage' => 'Romanian']],
         ];
     }
     $catalogNode = ['@type' => 'OfferCatalog', '@id' => $base . '/#catalog', 'name' => 'Servicii de masaj la domiciliu', 'itemListElement' => $offers];
@@ -74,8 +80,10 @@ function structuredData(array $catalog, ?string $serviceKey = null): array {
         'name' => $serviceKey === null ? 'Masaj la domiciliu în București și Ilfov | Alin Bughiuș' : $catalog[$serviceKey]['heading'],
         'description' => $serviceKey === null ? 'Descoperă servicii de masaj adaptate nevoilor tale, pentru relaxare, detensionare și stare de bine, chiar la tine acasă.' : $catalog[$serviceKey]['meta_description'],
         'inLanguage' => 'ro-RO', 'isPartOf' => ['@id' => $base . '/#website'], 'about' => ['@id' => $base . '/#organization'],
+        'author' => ['@id' => $base . '/#alin-bughius'],
         'mainEntity' => ['@id' => $serviceKey === null ? $base . '/#catalog' : $base . $path . '#service'],
     ];
+    if ($serviceKey !== null) $page['breadcrumb'] = ['@id' => $base . $path . '#breadcrumbs'];
     $faq = [];
     foreach (require __DIR__ . '/faqs.php' as $question => $answer) {
         $faq[] = ['@type' => 'Question', 'name' => $question, 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $answer]];

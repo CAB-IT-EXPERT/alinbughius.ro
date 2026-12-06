@@ -16,6 +16,8 @@
   // Preserve campaign attribution, but never forward arbitrary query fields.
   const incoming = new URL(location.href);
   const debug = incoming.searchParams.get('measurement_debug') === '1';
+  // Titles come from the server-rendered public page, never from form fields.
+  const pageTitle = (document.title || 'Alin Bughiuș · Masaj la domiciliu').trim().slice(0, 200);
   let pageReferrer = '';
   try {
     const referrer = new URL(document.referrer);
@@ -37,7 +39,7 @@
     // Do not forward arbitrary query strings, form fields or private links.
     page_location: pageUrl.href,
     page_referrer: pageReferrer,
-    page_title: 'Alin Bughiuș · Masaj la domiciliu'
+    page_title: pageTitle
   });
   // Keep the previously installed account active until its campaign is retired.
   gtag('config', legacyAccount, {
@@ -45,7 +47,7 @@
     allow_google_signals: false,
     page_location: pageUrl.href,
     page_referrer: pageReferrer,
-    page_title: 'Alin Bughiuș · Masaj la domiciliu'
+    page_title: pageTitle
   });
   // GA4 shares the existing Google tag; do not load another gtag.js script.
   // Keep page metadata sanitized and existing Ads conversion routing unchanged.
@@ -54,11 +56,14 @@
     allow_google_signals: false,
     page_location: pageUrl.href,
     page_referrer: pageReferrer,
-    page_title: 'Alin Bughiuș · Masaj la domiciliu',
+    page_title: pageTitle,
     ...(debug ? {debug_mode: true} : {})
   });
   const script = document.createElement('script');
   script.async = true;
+  // Let the hero image and typography win bandwidth on slower connections.
+  // Events still queue immediately; no timer or consent state is introduced.
+  script.fetchPriority = 'low';
   script.src = `https://www.googletagmanager.com/gtag/js?id=${analytics}`;
   document.head.append(script);
 

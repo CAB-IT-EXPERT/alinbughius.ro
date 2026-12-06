@@ -17,22 +17,15 @@ require_once APP_ROOT . '/app/seo.php';
   <?php seoHead('Masaj la domiciliu București și Ilfov | Alin Bughiuș', 'Masaj terapeutic, de relaxare, Deep Tissue, drenaj limfatic și reflexoterapie la domiciliu în București și Ilfov. Vezi prețurile și programează-te cu Alin Bughiuș.', '/'); ?>
   <meta name="theme-color" content="#164d40">
   <link rel="icon" type="image/svg+xml" href="/assets/logo-mark.svg">
-  <link rel="preload" href="/assets/fonts/dm-sans-400.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="/assets/style.css?v=2">
-  <link rel="stylesheet" href="/assets/refined.css?v=2">
-  <link rel="stylesheet" href="/assets/experience.css?v=1">
-  <link rel="stylesheet" href="/assets/footer.css?v=1">
-  <link rel="stylesheet" href="/assets/details.css?v=12">
-  <link rel="stylesheet" href="/assets/motion.css?v=1">
-  <link rel="stylesheet" href="/assets/hero-botanical.css?v=6">
-  <link rel="stylesheet" href="/assets/botanical-palette.css?v=6">
-  <link rel="stylesheet" href="/assets/hero-cream.css?v=4">
-  <link rel="stylesheet" href="/assets/hero-spa-update.css?v=7">
-  <link rel="stylesheet" href="/assets/seo.css?v=1">
+  <link rel="preload" href="/assets/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/dm-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/images/hero-spa-mobile-v2.webp" as="image" media="(max-width:700px)" fetchpriority="high">
+  <link rel="preload" href="/assets/images/hero-spa-desktop-v2.webp" as="image" media="(width > 700px)" fetchpriority="high">
+  <?php renderPresentationStyles('home'); ?>
   <script src="/assets/site.js?v=8" defer></script>
   <script src="/assets/video.js?v=1" defer></script>
   <script src="/assets/carousel.js?v=3" defer></script>
-  <script src="/assets/measurement.js?v=7" defer></script>
+  <script src="/assets/measurement.js?v=8" defer></script>
   <?php renderStructuredData($services); ?>
 </head>
 <body class="home-page cream-home spa-home">
