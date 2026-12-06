@@ -49,7 +49,7 @@ require_once APP_ROOT . '/app/seo.php';
       <div class="hero-copy">
         <p class="hero-mobile-eyebrow">RELAXARE <i>•</i> ECHILIBRU <i>•</i> SĂNĂTATE</p>
         <h1 class="hero-title"><span>Masaj terapeutic</span> <span class="hero-title-accent">și de relaxare</span> <span>la domiciliu</span></h1>
-        <p class="hero-service-intro"><span>Alege un masaj profesional, adaptat nevoilor tale,</span> <span>și bucură-te de o stare reală de bine,</span> <span>la tine acasă, în <em>București și Ilfov.</em></span></p>
+        <p class="hero-service-intro"><span>Alege masajul profesional potrivit nevoilor tale</span> <span>și bucură-te de o stare autentică de bine,</span> <span>chiar la tine acasă, în <em>București și Ilfov.</em></span></p>
         <ul class="hero-mobile-benefits" aria-label="Beneficiile masajului">
           <li><span><?= icon('lotus') ?></span><strong>Reduci<br>stresul</strong></li>
           <li><span><?= icon('stones') ?></span><strong>Ameliorezi<br>tensiunile</strong></li>
