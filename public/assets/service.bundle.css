@@ -883,7 +883,11 @@ dialog::backdrop{background:#073c31a3}
 #servicii{scroll-margin-top:90px}
 .service-card h3 a{color:inherit;text-decoration:none}
 .service-card h3 a:hover{text-decoration:underline;text-underline-offset:4px}
-.service-page-link{display:inline-block;margin-top:16px;font-weight:600;color:#164d40;text-underline-offset:4px}
+.service-page-link{display:inline-flex;align-items:center;align-self:flex-start;gap:10px;max-width:100%;margin-top:16px;padding:7px 12px;border:2px solid #61ad37;border-radius:999px;color:#164d40;font-size:16px;font-weight:600;line-height:1.25;text-decoration:none;transition:background .18s,border-color .18s}
+.service-page-link span{min-width:0}
+.service-page-link .icon{flex:none;width:24px;height:24px;color:#61ad37}
+.service-page-link:hover{background:#edf5e6;border-color:#448c27}
+.service-page-link:focus-visible{outline:3px solid #164d40;outline-offset:4px}
 .service-closing{margin-top:16px;font-style:italic}
 .service-directory{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:28px;padding-top:24px;border-top:1px solid #cfdbc6}
 .service-directory a{font-size:15px;color:#164d40;text-underline-offset:4px}
