@@ -49,7 +49,7 @@ require_once APP_ROOT . '/app/seo.php';
       <div class="hero-copy">
         <p class="hero-mobile-eyebrow">RELAXARE <i>•</i> ECHILIBRU <i>•</i> SĂNĂTATE</p>
         <h1 class="hero-title"><span>Masaj terapeutic</span> <span class="hero-title-accent">și de relaxare</span> <span>la domiciliu</span></h1>
-        <p class="hero-service-intro"><span>Alege masajul profesional potrivit nevoilor tale</span> <span>și bucură-te de o stare autentică de bine,</span> <span>chiar la tine acasă, în <em>București și Ilfov.</em></span></p>
+        <p class="hero-service-intro"><span>Fără drum, fără trafic, fără grabă. Un masaj care</span> <span>te ajută să lași totul deoparte și să te regăsești,</span> <span><em>în liniștea casei tale.</em></span></p>
         <ul class="hero-mobile-benefits" aria-label="Beneficiile masajului">
           <li><span><?= icon('lotus') ?></span><strong>Reduci<br>stresul</strong></li>
           <li><span><?= icon('stones') ?></span><strong>Ameliorezi<br>tensiunile</strong></li>
@@ -76,8 +76,8 @@ require_once APP_ROOT . '/app/seo.php';
           <div class="hero-fact hero-fact-duration"><?= icon('clock') ?><strong>60 de minute</strong></div>
         </div>
         <ul class="hero-benefits">
-          <li><span class="hero-benefit-check"><?= icon('check') ?></span><span>Masă de masaj profesională și uleiuri de calitate.</span></li>
-          <li><span class="hero-benefit-check"><?= icon('check') ?></span><span><strong>Relaxare, echilibru și stare de bine la tine acasă.</strong></span></li>
+          <li><span class="hero-benefit-check"><?= icon('check') ?></span><span>Abonamente cu 10% reducere.</span></li>
+          <li><span class="hero-benefit-check"><?= icon('check') ?></span><span>Ședință adaptată nevoilor tale, după o scurtă discuție.</span></li>
         </ul>
       </div>
       <div class="hero-conversion">
