@@ -91,8 +91,9 @@ function securityHeaders(): void {
     $chat = publicChatEnabled();
     $chatScripts = $chat ? ' https://embed.cab-it.ro/v1/widget.js https://cdn.cab-it.ro/v1/' : '';
     $chatRequests = $chat ? ' https://ai.cab-it.ro/widget/ https://cdn.cab-it.ro/v1/' : '';
+    $chatImages = $chat ? $chatRequests . ' https://ai.cab-it.ro/media/cab-ai-symbol.webp' : '';
     if ($ads) header('Vary: Cookie', false);
-    header("Content-Security-Policy: default-src 'self'; img-src 'self' data:$googleRequests$chatRequests; style-src 'self'; font-src 'self'; script-src 'self'$googleScripts$chatScripts; connect-src 'self'$googleRequests$chatRequests; frame-src $frames; form-action 'self'; base-uri 'self'; frame-ancestors 'self'; object-src 'none'");
+    header("Content-Security-Policy: default-src 'self'; img-src 'self' data:$googleRequests$chatImages; style-src 'self'; font-src 'self'; script-src 'self'$googleScripts$chatScripts; connect-src 'self'$googleRequests$chatRequests; frame-src $frames; form-action 'self'; base-uri 'self'; frame-ancestors 'self'; object-src 'none'");
 }
 securityHeaders();
 $config['owner_email'] = ownerNotificationEmail($config);
