@@ -143,14 +143,16 @@
     const pauseNote = sessions > 1 ? ` · pauză ${between} min între sesiuni` : '';
     $('#estimate-note').textContent = !zone ? `${sessions} × ${base} lei${pauseNote}. Alege zona pentru deplasare.` : transport ? `${sessions} × ${base} lei + 30 lei deplasare${pauseNote}.` : `${sessions} × ${base} lei · deplasare inclusă${pauseNote}.`;
   };
-  $$('[data-book]').forEach(button => button.addEventListener('click', () => {
+  const openBooking = (service) => {
+    if (dialog.open) return;
     if (menu.getAttribute('aria-expanded') === 'true') setMenu(false, false);
     if (submitted) { form.reset(); syncSessionOptions(); form.hidden = false; $('#booking-success').hidden = true; $('#form-status').textContent = ''; tokenPromise = null; submitted = false; }
-    if (button.dataset.book) $('#service').value = button.dataset.book;
+    if (service && Array.from($('#service').options).some(option => option.value === service)) $('#service').value = service;
     syncSessionOptions(); updateEstimate(); dialog.showModal(); document.body.classList.add('modal-open'); loadAvailability();
     if (!tokenPromise) fetchToken().catch(error => { tokenPromise = null; $('#form-status').textContent = error.message; });
     clearInterval(availabilityTimer); availabilityTimer = setInterval(() => { if (dialog.open) loadAvailability(true); }, 30000);
-  }));
+  };
+  $$('[data-book]').forEach(button => button.addEventListener('click', () => openBooking(button.dataset.book)));
   $$('dialog').forEach(modal => {
     $$('[data-close]', modal).forEach(button => button.addEventListener('click', () => modal.close()));
     modal.addEventListener('close', () => { document.body.classList.remove('modal-open'); if (modal === dialog) { clearInterval(availabilityTimer); availabilityController?.abort(); } });
@@ -174,6 +176,7 @@
     } catch(error) { $('#form-status').textContent = error.message || 'Conexiunea s-a întrerupt. Reîncearcă; cererea nu va fi duplicată.'; }
     finally { button.disabled = false; button.innerHTML = original; }
   });
+  if (dialog?.hasAttribute('data-booking-entry')) openBooking(dialog.dataset.bookingEntry);
   $$('[data-lightbox]').forEach(link => link.addEventListener('click', event => { event.preventDefault(); $('#diploma-image').src = link.href; $('#diploma-image').alt = `Diplomă ${link.dataset.caption}`; $('#diploma-caption').textContent = link.dataset.caption; $('#image-dialog').showModal(); document.body.classList.add('modal-open'); }));
 
   const heroGallery = $('[data-hero-gallery]');

@@ -64,6 +64,15 @@ function jsonResponse(array $body, int $status = 200): never {
     echo json_encode($body, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     exit;
 }
+function bookingFormRequested(): bool {
+    return ($_GET['programare'] ?? null) === '1';
+}
+
+function publicChatEnabled(): bool {
+    return defined('PUBLIC_ADS_MEASUREMENT') && PUBLIC_ADS_MEASUREMENT
+        && !bookingFormRequested() && !isset($_COOKIE['alin_admin']) && !isset($_COOKIE['alin_admin_remember']);
+}
+
 function securityHeaders(): void {
     header('X-Content-Type-Options: nosniff');
     header('Referrer-Policy: strict-origin-when-cross-origin');
@@ -79,7 +88,11 @@ function securityHeaders(): void {
     // Allow collection only on explicitly public pages, never private/API pages.
     if ($ads) $googleRequests .= ' https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com';
     $frames = $ads ? 'https://www.googletagmanager.com' : "'none'";
-    header("Content-Security-Policy: default-src 'self'; img-src 'self' data:$googleRequests; style-src 'self'; font-src 'self'; script-src 'self'$googleScripts; connect-src 'self'$googleRequests; frame-src $frames; form-action 'self'; base-uri 'self'; frame-ancestors 'self'; object-src 'none'");
+    $chat = publicChatEnabled();
+    $chatScripts = $chat ? ' https://embed.cab-it.ro/v1/widget.js https://cdn.cab-it.ro/v1/' : '';
+    $chatRequests = $chat ? ' https://ai.cab-it.ro/widget/ https://cdn.cab-it.ro/v1/' : '';
+    if ($ads) header('Vary: Cookie', false);
+    header("Content-Security-Policy: default-src 'self'; img-src 'self' data:$googleRequests$chatRequests; style-src 'self'; font-src 'self'; script-src 'self'$googleScripts$chatScripts; connect-src 'self'$googleRequests$chatRequests; frame-src $frames; form-action 'self'; base-uri 'self'; frame-ancestors 'self'; object-src 'none'");
 }
 securityHeaders();
 $config['owner_email'] = ownerNotificationEmail($config);

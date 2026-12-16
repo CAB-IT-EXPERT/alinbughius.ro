@@ -22,7 +22,7 @@ require_once APP_ROOT . '/app/seo.php';
   <link rel="preload" href="/assets/images/hero-spa-mobile-v2.webp" as="image" media="(max-width:700px)" fetchpriority="high">
   <link rel="preload" href="/assets/images/hero-spa-desktop-v2.webp" as="image" media="(width > 700px)" fetchpriority="high">
   <?php renderPresentationStyles('home'); ?>
-  <script src="/assets/site.js?v=8" defer></script>
+  <script src="/assets/site.js?v=9" defer></script>
   <script src="/assets/video.js?v=1" defer></script>
   <script src="/assets/carousel.js?v=3" defer></script>
   <script src="/assets/measurement.js?v=8" defer></script>
@@ -208,5 +208,6 @@ require_once APP_ROOT . '/app/seo.php';
 
 <?php require APP_ROOT . '/app/sections/booking-dialog.php'; ?>
 <dialog id="image-dialog" class="image-dialog" aria-label="Diplomă profesională"><button class="close-button" data-close aria-label="Închide diploma">×</button><img id="diploma-image" alt="Diplomă profesională"><p id="diploma-caption"></p></dialog>
+<?php require APP_ROOT . '/app/sections/cab-ai-widget.php'; ?>
 </body>
 </html>

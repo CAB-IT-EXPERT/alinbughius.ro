@@ -27,7 +27,7 @@ if (!in_array($requestPath, [$pagePath, $pagePath . 'index.php'], true)) {
   <link rel="preload" href="/assets/fonts/dm-serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/images/<?= e($service['image']) ?>" as="image" fetchpriority="high">
   <?php renderPresentationStyles('service'); ?>
-  <script src="/assets/site.js?v=8" defer></script>
+  <script src="/assets/site.js?v=9" defer></script>
   <script src="/assets/measurement.js?v=8" defer></script>
   <?php renderStructuredData($services, $serviceKey); ?>
 </head>
@@ -80,5 +80,6 @@ if (!in_array($requestPath, [$pagePath, $pagePath . 'index.php'], true)) {
 <footer class="service-page-footer" id="contact"><div class="container"><p><strong>Alin Bughiuș · Masaj & stare de bine</strong><br>Masaj la domiciliu în București și Ilfov.</p><p><a href="tel:+40773919071">0773 919 071</a><br><a href="mailto:contact@alinbughius.ro">contact@alinbughius.ro</a></p><p><a href="/">Pagina principală</a><br><a href="/confidentialitate.php">Confidențialitate & cookies</a></p></div></footer>
 <div class="mobile-actions"><a class="mobile-call" href="tel:+40773919071"><?= icon('phone') ?><span>Sună</span></a><a class="mobile-whatsapp" href="https://wa.me/40773919071" target="_blank" rel="noopener noreferrer"><img src="/assets/whatsapp-logo.svg" alt="" width="37" height="37"><span>WhatsApp</span></a><button class="button button-dark" data-book="<?= e($serviceKey) ?>">Programează-te <?= icon('calendar') ?></button></div>
 <?php require __DIR__ . '/sections/booking-dialog.php'; ?>
+<?php require __DIR__ . '/sections/cab-ai-widget.php'; ?>
 </body>
 </html>
